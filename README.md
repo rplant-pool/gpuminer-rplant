@@ -44,11 +44,13 @@ gpuminer-rplant-cuda -a blake3-an -o 7176 -u <WALLET>.<worker> -p x
 | `velkarhash` | CUDA + OpenCL | Pascal+ | R525+ | 8 MiB per nonce |
 | `kawpow`, `firopow`, `meraki`, `oggpow` | CUDA + OpenCL | Pascal+ | R525+ | DAG, 1…6 GiB |
 | `meowpow` | CUDA + OpenCL | Pascal+ | R525+ | DAG 9.5 GiB — 8 GiB cards are out |
-| `yescryptr16`, `yescryptr32` | CUDA + OpenCL | Pascal+ (Windows: Ampere+) | R525+ | — |
-| `yespower`, `yespowertide`, `yespoweradvc`, `yespowermwc`, `yespowerr16`, `power2b` | CUDA only | **Ampere+** | R525+ | — |
+| `yescryptr16`, `yescryptr32` | CUDA + OpenCL | Pascal+ (Windows: Ampere+) | R525+ · Windows **R576+** | — |
+| `yespower`, `yespowertide`, `yespoweradvc`, `yespowermwc`, `yespowerr16`, `power2b` | CUDA only | **Ampere+** | R525+ · Windows **R576+** | — |
 
 yespower needs 96 KiB of shared memory per SM, which Turing does not have — that one is the
-architecture, not the build.
+architecture, not the build. On Windows those two families also want a newer driver than the
+rest of the binary: their kernels are built with a newer CUDA toolkit, and the miner says so
+at startup (`GPU DRIVER TOO OLD: R576+ required`).
 
 | Archive | GPUs | Driver |
 |---|---|---|
