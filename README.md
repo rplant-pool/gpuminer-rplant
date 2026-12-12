@@ -42,6 +42,11 @@ overclocking options.
 
 ## Quick start
 
+Every archive has ready-to-edit launch scripts for the coins its build mines (`miner-<coin>.sh` for Linux,
+`miner-<coin>.bat` for Windows), and the Epic Cash duals `miner-epic-noid` and `miner-epic-zano`. Open one,
+put in your wallet, run it. Commented examples in each script show how to pick cards (`-d`) and, in the CUDA
+builds, overclock. Or start the miner by hand:
+
 ```
 gpuminer-rplant-cuda -a <algo> -o <port> -u <WALLET>.<worker>
 ```
@@ -130,6 +135,7 @@ The pool's coins this miner mines (`-o` = the pool port):
 | BitcoinIII (BC3) | `bc3hash` | 7157 |
 | Cryptix (CPAY) | `cryptixhash2` | 7153 |
 | Epic Cash (EPIC) | `progpow_epic` (dual, see above) | 7050 |
+| FearDC (FDCX) | `fdcxhash` | 7074 |
 | Firo (FIRO) | `firopow` | 7045 |
 | Gaelium (GAEL) | `kawpow` | 7167 |
 | Kerrigan (KRGN) | `kawpow` | 7041 |
@@ -137,6 +143,7 @@ The pool's coins this miner mines (`-o` = the pool port):
 | Lumenite (LMT) | `homescrypt` | 7186 |
 | LuckyPepe (LPEPE) | `yescryptr32` | 7047 |
 | Meowcoin (MEWC) | `meowpow` | 7120 |
+| Mercatura (MCA) | `mercahash` | 7072 |
 | MicroBitcoin (MBC) | `power2b` | 7022 |
 | Miners World Coin (MWC) | `yespowermwc` | 7046 |
 | Neoxa (NEOX) | `kawpow` | 7069 |
@@ -165,11 +172,12 @@ The other algorithms in `--help` are for coins mined elsewhere or not on the poo
 | `meowpow` | CUDA + OpenCL | DAG over 8 GiB — 8 GiB cards are out |
 | `progpow_epic`, `cuckatoo_epic` | CUDA + OpenCL | dual: see above |
 | `metaldag` | CUDA + OpenCL | DAG in card memory |
+| `fdcxhash` | CUDA + OpenCL | 4.8 GB dataset in card memory |
 | `cryptixhash2` | CUDA + OpenCL | |
 | `mercahash` | CUDA + OpenCL | 16 MiB of card memory per hash in flight; bound by memory bandwidth |
 | `yescryptr16`, `yescryptr32` | CUDA + OpenCL | Windows CUDA: RTX 30xx and newer, R576+ |
 | `yespower`, `yespowertide`, `yespoweradvc`, `yespowermwc`, `yespowerr16`, `power2b` | CUDA | RTX 30xx and newer; Windows R576+ |
-| `poseidon2b` | CUDA 13 only | RTX 20xx and newer |
+| `poseidon2b` | CUDA 13 + OpenCL | CUDA: RTX 20xx and newer. OpenCL is for AMD: no OpenCL device multiplies carry-less in hardware, so on NVIDIA it is 4-7 times slower than CUDA |
 | `nullpow` | CUDA | RTX 20xx and newer |
 | `tenero` | CUDA | RTX 30xx and newer |
 | `poseidon2gl`, `bc3hash`, `aqm64`, `poscan`, `homescrypt`, `skydoge` | CUDA | |
