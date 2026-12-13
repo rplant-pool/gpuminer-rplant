@@ -168,7 +168,7 @@ The other algorithms in `--help` are for coins mined elsewhere or not on the poo
 
 | Algo | Backends | Cards and notes |
 |---|---|---|
-| `kawpow`, `firopow`, `meraki`, `progpowz` | CUDA + OpenCL | DAG in card memory |
+| `kawpow`, `firopow`, `meraki`, `progpowz`, `emberpow` | CUDA + OpenCL | DAG in card memory |
 | `meowpow` | CUDA + OpenCL | DAG over 8 GiB — 8 GiB cards are out |
 | `progpow_epic`, `cuckatoo_epic` | CUDA + OpenCL | dual: see above |
 | `metaldag` | CUDA + OpenCL | DAG in card memory |
@@ -198,8 +198,10 @@ Usage: gpuminer-rplant-cuda [OPTIONS]
                               meraki         Telestai (TLS)
                               progpow_epic   Epic Cash (EPIC)
                               progpowz       Zano (ZANO)
+                              emberpow       Nember (NEMB)
                               cuckatoo_epic  Epic Cash (EPIC)
                               metaldag       xCoin (XID)
+                              fdcxhash       FearDC (FDCX)
                               poseidon2b     Parano1d (NOID)
                               poseidon2gl    Quantus (QUAN)
                               cryptixhash2   Cryptix (CPAY)
